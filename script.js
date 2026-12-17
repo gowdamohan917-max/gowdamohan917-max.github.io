@@ -5,6 +5,13 @@
 (() => {
   'use strict';
 
+  /**
+   * Paste your deployed Google Apps Script Web App URL here:
+   * Example: 'https://script.google.com/macros/s/AKfycb.../exec'
+   */
+  const SHEET_WEBHOOK_URL =
+    'https://script.google.com/macros/s/AKfycbyoFLvFnGqeBreRIzyJvIvXtzkSPag2qM7FyOzN4q99Cb2Ze6TholtvvodnvVOiMAvWTg/exec';
+
   const PROJECT_DATA = {
     'hospital-management': {
       category: '01 · FULL-STACK · 2026',
@@ -95,6 +102,8 @@
   const toastEl = document.getElementById('toast');
 
   const contactForm = document.getElementById('contactForm');
+  const submitBtn = document.getElementById('submitBtn');
+  const submitBtnText = document.getElementById('submitBtnText');
   const formStatus = document.getElementById('formStatus');
   const currentYearEl = document.getElementById('currentYear');
 
@@ -435,10 +444,10 @@
       input.addEventListener('input', () => setFieldError(input, error, ''));
     });
 
-    contactForm.addEventListener('submit', (event) => {
+    contactForm.addEventListener('submit', async (event) => {
       event.preventDefault();
       formStatus.textContent = '';
-      formStatus.classList.remove('success');
+      formStatus.classList.remove('success', 'error');
 
       let isValid = true;
 
@@ -465,10 +474,59 @@
       if (!isValid) return;
 
       const senderName = nameInput.value.trim();
-      contactForm.reset();
-      formStatus.textContent = `Thank you, ${senderName}. Your message has been recorded.`;
-      formStatus.classList.add('success');
-      showToast('Message sent successfully');
+      const payload = {
+        name: senderName,
+        email: emailInput.value.trim(),
+        subject: subjectInput.value.trim(),
+        message: messageInput.value.trim(),
+        sourceUrl: window.location.href
+      };
+
+      const webhookUrl = SHEET_WEBHOOK_URL.trim();
+      if (!webhookUrl) {
+        formStatus.textContent =
+          'Sheet webhook not configured yet. Add your Google Apps Script Web App URL in script.js.';
+        formStatus.classList.add('error');
+        showToast('Sheet webhook URL not configured');
+        return;
+      }
+
+      if (submitBtn) submitBtn.disabled = true;
+      if (submitBtnText) submitBtnText.textContent = 'Sending...';
+
+      try {
+        // Use text/plain to avoid CORS preflight failures with Google Apps Script
+        const response = await fetch(webhookUrl, {
+          method: 'POST',
+          mode: 'cors',
+          headers: {
+            'Content-Type': 'text/plain;charset=utf-8'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (!response.ok) {
+          throw new Error(`Request failed with status ${response.status}`);
+        }
+
+        const result = await response.json();
+        if (result.status !== 'success') {
+          throw new Error(result.message || 'Unable to save message.');
+        }
+
+        contactForm.reset();
+        formStatus.textContent = `Thank you, ${senderName}. Your message has been saved.`;
+        formStatus.classList.add('success');
+        showToast('Message saved to Google Sheets');
+      } catch (error) {
+        formStatus.textContent =
+          'Could not send right now. Please try again or email directly.';
+        formStatus.classList.add('error');
+        showToast('Failed to send message');
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+        if (submitBtnText) submitBtnText.textContent = 'Send Message';
+      }
     });
   }
 })();
