@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Personal portfolio of an MCA (Master of Computer Applications) student showcasing education, technical skills, projects, certifications, and contact information." />
+  <title>Mohan Kumar KR — MCA Student &amp; Software Developer</title>
+
+  <!-- Typography: Clean modern grotesque + monospace with graceful system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#home">Skip to main content</a>
+
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="Mohan Kumar KR Home">
+        <span class="brand-mark" aria-hidden="true">MK</span>
+        <span class="brand-name">Mohan Kumar KR</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
+          <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+          <li><a href="#education" class="nav-link" data-section="education">Education</a></li>
+          <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
+          <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+          <li><a href="#certifications" class="nav-link" data-section="certifications">Certifications</a></li>
+          <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#contact" class="btn btn-sm btn-primary desktop-cta">Get in Touch</a>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menuToggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-backdrop" id="mobileBackdrop" hidden></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation" aria-hidden="true">
+    <div class="mobile-drawer-header">
+      <span class="brand-name">Navigation</span>
+      <button type="button" class="drawer-close" id="drawerClose" aria-label="Close navigation menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <nav aria-label="Mobile section links">
+      <ul class="mobile-nav-list">
+        <li><a href="#home" class="mobile-nav-link" data-section="home"><span>01</span> Home</a></li>
+        <li><a href="#about" class="mobile-nav-link" data-section="about"><span>02</span> About Me</a></li>
+        <li><a href="#education" class="mobile-nav-link" data-section="education"><span>03</span> Education</a></li>
+        <li><a href="#skills" class="mobile-nav-link" data-section="skills"><span>04</span> Technical Skills</a></li>
+        <li><a href="#projects" class="mobile-nav-link" data-section="projects"><span>05</span> Projects</a></li>
+        <li><a href="#certifications" class="mobile-nav-link" data-section="certifications"><span>06</span> Certifications</a></li>
+        <li><a href="#contact" class="mobile-nav-link" data-section="contact"><span>07</span> Contact</a></li>
+      </ul>
+    </nav>
+    <div class="mobile-drawer-footer">
+      <p class="drawer-note">MCA Candidate &middot; Class of 2026</p>
+      <a href="#contact" class="btn btn-primary btn-block mobile-cta">Start a Conversation</a>
+    </div>
+  </aside>
+
+  <main>
+    <!-- 1. HOME / HERO SECTION -->
+    <section id="home" class="hero-section">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="availability-pill reveal">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>MCA Final Year &middot; Open to SDE &amp; Full-Stack Roles</span>
+            </div>
+
+            <h1 class="hero-title reveal" data-delay="80">
+              Designing thoughtful software with clarity, structure, and clean code.
+            </h1>
+
+            <p class="hero-subtitle reveal" data-delay="160">
+              I'm <strong>Mohan Kumar KR</strong>, a Master of Computer Applications (MCA) student specializing in full-stack web engineering, distributed systems, and human-centered interfaces.
+            </p>
+
+            <div class="hero-actions reveal" data-delay="240">
+              <a href="#projects" class="btn btn-primary">
+                Explore Projects
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+              <a href="#about" class="btn btn-secondary">About Me</a>
+            </div>
+
+            <dl class="hero-metrics reveal" data-delay="320">
+              <div class="metric-item">
+                <dt>Degree</dt>
+                <dd>MCA (2024–2026)</dd>
+              </div>
+              <div class="metric-item">
+                <dt>Academic CGPA</dt>
+                <dd>9.3 / 10.0</dd>
+              </div>
+              <div class="metric-item">
+                <dt>Projects Built</dt>
+                <dd>12+ Applications</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="hero-aside reveal" data-delay="200">
+            <div class="profile-card">
+              <div class="profile-card-top">
+                <div class="monogram-avatar" aria-hidden="true">MK</div>
+                <div class="profile-meta">
+                  <span class="mono-label">PORTFOLIO // 2026</span>
+                  <p class="profile-location">Bengaluru, India</p>
+                </div>
+              </div>
+              <hr class="hairline" />
+              <div class="profile-focus">
+                <span class="mono-label">CURRENT FOCUS</span>
+                <ul class="focus-list">
+                  <li>Full-Stack TypeScript &amp; React</li>
+                  <li>RESTful APIs &amp; PostgreSQL Optimization</li>
+                  <li>Cloud Architecture &amp; Applied ML</li>
+                </ul>
+              </div>
+              <hr class="hairline" />
+              <div class="profile-links">
+                <a href="https://github.com/gowdamohan917-max" target="_blank" rel="noopener noreferrer" class="text-link">GitHub &#8599;</a>
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="text-link">LinkedIn &#8599;</a>
+                <a href="#contact" class="text-link">Email &#8594;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT ME SECTION -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index">01 / About Me</span>
+          <h2 class="section-title">Bridging computer science fundamentals with practical software engineering.</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-narrative reveal" data-delay="80">
+            <p class="lead-paragraph">
+              As a postgraduate student pursuing a Master of Computer Applications, my work sits at the intersection of solid algorithmic foundations and clean, maintainable web architecture.
+            </p>
+            <p>
+              Over the past four years across my undergraduate and postgraduate studies, I have built academic and production-oriented applications ranging from real-time collaborative study tools to REST-driven campus management platforms. I value readable code, deliberate visual hierarchy, and software that feels effortless to use.
+            </p>
+            <p>
+              Outside of coursework and coding, I enjoy reading system design case studies, mentoring junior students in data structures, and refining minimal UI layouts.
+            </p>
+          </div>
+
+          <div class="about-details reveal" data-delay="160">
+            <div class="info-card">
+              <h3 class="info-card-title">Profile Summary</h3>
+              <dl class="detail-list">
+                <div class="detail-row">
+                  <dt>Full Name</dt>
+                  <dd>Mohan Kumar KR</dd>
+                </div>
+                <div class="detail-row">
+                  <dt>Program</dt>
+                  <dd>Master of Computer Applications</dd>
+                </div>
+                <div class="detail-row">
+                  <dt>University</dt>
+                  <dd>Chanakya University</dd>
+                </div>
+                <div class="detail-row">
+                  <dt>Core Interests</dt>
+                  <dd>Web Engineering, DBMS, Cloud</dd>
+                </div>
+                <div class="detail-row">
+                  <dt>Availability</dt>
+                  <dd>Summer 2026 Internships / Full-Time</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. EDUCATION SECTION -->
+    <section id="education" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index">02 / Education</span>
+          <h2 class="section-title">Academic background &amp; foundational coursework.</h2>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item reveal" data-delay="60">
+            <div class="timeline-period">
+              <span class="mono-badge">2024 — 2026</span>
+              <span class="timeline-score">CGPA 9.3 / 10</span>
+            </div>
+            <div class="timeline-content">
+              <h3>Master of Computer Applications (MCA)</h3>
+              <p class="timeline-institution">Chanakya University &middot; Bengaluru</p>
+              <p class="timeline-desc">
+                Focused on advanced software engineering, scalable backend architecture, and applied machine learning. Serving as Student Coordinator for the Coding &amp; Systems Society.
+              </p>
+              <div class="tag-group" aria-label="MCA Key Coursework">
+                <span class="tag">Design &amp; Analysis of Algorithms</span>
+                <span class="tag">Database Management Systems</span>
+                <span class="tag">Operating Systems</span>
+                <span class="tag">Cloud Computing</span>
+                <span class="tag">Machine Learning</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal" data-delay="140">
+            <div class="timeline-period">
+              <span class="mono-badge">2021 — 2024</span>
+              <span class="timeline-score">CGPA 8.85 / 10</span>
+            </div>
+            <div class="timeline-content">
+              <h3>Bachelor of Computer Applications (BCA)</h3>
+              <p class="timeline-institution">St. Xavier's College of Science &amp; Technology</p>
+              <p class="timeline-desc">
+                Graduated with First Class Distinction. Completed a capstone thesis on automated timetable scheduling using constraint satisfaction algorithms.
+              </p>
+              <div class="tag-group" aria-label="BCA Key Coursework">
+                <span class="tag">Data Structures in C++</span>
+                <span class="tag">Object-Oriented Programming</span>
+                <span class="tag">Computer Networks</span>
+                <span class="tag">Web Technologies</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal" data-delay="220">
+            <div class="timeline-period">
+              <span class="mono-badge">2019 — 2021</span>
+              <span class="timeline-score">93.4%</span>
+            </div>
+            <div class="timeline-content">
+              <h3>Higher Secondary Certificate (Class XII)</h3>
+              <p class="timeline-institution">Central Board of Secondary Education (CBSE)</p>
+              <p class="timeline-desc">
+                Completed senior secondary education with specialization in Mathematics, Physics, Chemistry, and Computer Science.
+              </p>
+              <div class="tag-group" aria-label="Class XII Subjects">
+                <span class="tag">Mathematics</span>
+                <span class="tag">Computer Science (Python &amp; SQL)</span>
+                <span class="tag">Physics</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. TECHNICAL SKILLS SECTION -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index">03 / Technical Skills</span>
+          <h2 class="section-title">Languages, frameworks, and tools I work with.</h2>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card reveal" data-delay="60">
+            <div class="skill-card-head">
+              <span class="skill-number">01</span>
+              <h3>Programming Languages</h3>
+            </div>
+            <p class="skill-summary">Strong fluency in typed and scripting languages for systems and web development.</p>
+            <ul class="skill-list">
+              <li><span>Java</span><span class="skill-level">Primary</span></li>
+              <li><span>JavaScript (ES6+) / TypeScript</span><span class="skill-level">Primary</span></li>
+              <li><span>Python</span><span class="skill-level">Proficient</span></li>
+              <li><span>C / C++</span><span class="skill-level">Foundational</span></li>
+              <li><span>SQL</span><span class="skill-level">Proficient</span></li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal" data-delay="120">
+            <div class="skill-card-head">
+              <span class="skill-number">02</span>
+              <h3>Frontend Engineering</h3>
+            </div>
+            <p class="skill-summary">Accessible, responsive interfaces built with semantic markup and modern CSS.</p>
+            <ul class="skill-list">
+              <li><span>HTML5 &amp; Semantic Web</span><span class="skill-level">Advanced</span></li>
+              <li><span>CSS3, Flexbox &amp; CSS Grid</span><span class="skill-level">Advanced</span></li>
+              <li><span>React &amp; Next.js</span><span class="skill-level">Proficient</span></li>
+              <li><span>Tailwind CSS</span><span class="skill-level">Proficient</span></li>
+              <li><span>Responsive &amp; A11y Design</span><span class="skill-level">Advanced</span></li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal" data-delay="180">
+            <div class="skill-card-head">
+              <span class="skill-number">03</span>
+              <h3>Backend &amp; Databases</h3>
+            </div>
+            <p class="skill-summary">Designing structured schemas, authentication flows, and reliable REST APIs.</p>
+            <ul class="skill-list">
+              <li><span>Node.js &amp; Express</span><span class="skill-level">Proficient</span></li>
+              <li><span>Spring Boot</span><span class="skill-level">Intermediate</span></li>
+              <li><span>PostgreSQL &amp; MySQL</span><span class="skill-level">Proficient</span></li>
+              <li><span>MongoDB</span><span class="skill-level">Proficient</span></li>
+              <li><span>JWT &amp; OAuth 2.0</span><span class="skill-level">Intermediate</span></li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal" data-delay="240">
+            <div class="skill-card-head">
+              <span class="skill-number">04</span>
+              <h3>Tools &amp; Core CS</h3>
+            </div>
+            <p class="skill-summary">Everyday workflow tooling paired with computer science fundamentals.</p>
+            <ul class="skill-list">
+              <li><span>Git &amp; GitHub Workflows</span><span class="skill-level">Proficient</span></li>
+              <li><span>Docker &amp; Linux CLI</span><span class="skill-level">Intermediate</span></li>
+              <li><span>AWS (EC2, S3, RDS)</span><span class="skill-level">Intermediate</span></li>
+              <li><span>Data Structures &amp; Algorithms</span><span class="skill-level">Strong</span></li>
+              <li><span>System Design &amp; DBMS</span><span class="skill-level">Strong</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PROJECTS SECTION -->
+    <section id="projects" class="section section-alt">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div class="section-header">
+            <span class="section-index">04 / Projects</span>
+            <h2 class="section-title">Selected academic and engineering work.</h2>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
+            <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button type="button" class="filter-btn" data-filter="fullstack" role="tab" aria-selected="false">Full-Stack</button>
+            <button type="button" class="filter-btn" data-filter="systems" role="tab" aria-selected="false">Systems &amp; AI</button>
+            <button type="button" class="filter-btn" data-filter="academic" role="tab" aria-selected="false">Academic</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <!-- Project 1 -->
+          <article class="project-card reveal" data-category="fullstack" data-project-id="hospital-management" data-delay="60">
+            <div class="project-top">
+              <span class="mono-label">01 &middot; FULL-STACK</span>
+              <span class="project-year">2026</span>
+            </div>
+            <h3 class="project-title">Online Hospital Management System</h3>
+            <p class="project-desc">
+              A role-based healthcare web platform enabling patient registration, doctor availability scheduling, online appointment booking, electronic prescriptions, and billing management.
+            </p>
+            <div class="tag-group">
+              <span class="tag">HTML / CSS / JS</span>
+              <span class="tag">Node.js</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">REST API</span>
+            </div>
+            <div class="project-footer">
+              <button type="button" class="btn-text project-details-btn" data-project-id="hospital-management">
+                Case Study &amp; Specs &#8594;
+              </button>
+              <a href="https://github.com/gowdamohan917-max" target="_blank" rel="noopener noreferrer" class="project-ext-link">Source &#8599;</a>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card reveal" data-category="systems" data-project-id="query-lens" data-delay="120">
+            <div class="project-top">
+              <span class="mono-label">02 &middot; SYSTEMS &amp; AI</span>
+              <span class="project-year">2025</span>
+            </div>
+            <h3 class="project-title">QueryLens — SQL Execution Analyzer</h3>
+            <p class="project-desc">
+              Visual diagnostic tool that parses PostgreSQL EXPLAIN plans, highlights sequential scan bottlenecks, and recommends composite indexing strategies.
+            </p>
+            <div class="tag-group">
+              <span class="tag">TypeScript</span>
+              <span class="tag">Python</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">D3 / SVG</span>
+            </div>
+            <div class="project-footer">
+              <button type="button" class="btn-text project-details-btn" data-project-id="query-lens">
+                Case Study &amp; Specs &#8594;
+              </button>
+              <a href="https://github.com/gowdamohan917-max" target="_blank" rel="noopener noreferrer" class="project-ext-link">Source &#8599;</a>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-card reveal" data-category="academic" data-project-id="algo-vis" data-delay="180">
+            <div class="project-top">
+              <span class="mono-label">03 &middot; ACADEMIC</span>
+              <span class="project-year">2025</span>
+            </div>
+            <h3 class="project-title">GraphPath — Interactive Algorithm Studio</h3>
+            <p class="project-desc">
+              Step-by-step visualization sandbox for Dijkstra, A*, Kruskal's MST, and topological sort built as a teaching aid for undergraduate lab sessions.
+            </p>
+            <div class="tag-group">
+              <span class="tag">HTML5 Canvas</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">CSS Grid</span>
+            </div>
+            <div class="project-footer">
+              <button type="button" class="btn-text project-details-btn" data-project-id="algo-vis">
+                Case Study &amp; Specs &#8594;
+              </button>
+              <a href="https://github.com/gowdamohan917-max" target="_blank" rel="noopener noreferrer" class="project-ext-link">Source &#8599;</a>
+            </div>
+          </article>
+
+          <!-- Project 4 -->
+          <article class="project-card reveal" data-category="systems" data-project-id="doc-rag" data-delay="240">
+            <div class="project-top">
+              <span class="mono-label">04 &middot; SYSTEMS &amp; AI</span>
+              <span class="project-year">2025</span>
+            </div>
+            <h3 class="project-title">NoteVault — Semantic Paper Search</h3>
+            <p class="project-desc">
+              Local-first research assistant that indexes PDF lecture slides and IEEE papers using vector embeddings for fast citation-backed retrieval.
+            </p>
+            <div class="tag-group">
+              <span class="tag">Python</span>
+              <span class="tag">FastAPI</span>
+              <span class="tag">FAISS</span>
+              <span class="tag">SQLite</span>
+            </div>
+            <div class="project-footer">
+              <button type="button" class="btn-text project-details-btn" data-project-id="doc-rag">
+                Case Study &amp; Specs &#8594;
+              </button>
+              <a href="https://github.com/gowdamohan917-max" target="_blank" rel="noopener noreferrer" class="project-ext-link">Source &#8599;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CERTIFICATIONS SECTION -->
+    <section id="certifications" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index">05 / Certifications</span>
+          <h2 class="section-title">Verified credentials &amp; continuous learning.</h2>
+        </div>
+
+        <div class="cert-list">
+          <article class="cert-item reveal" data-delay="60">
+            <div class="cert-left">
+              <span class="mono-label">AWS &middot; 2025</span>
+              <h3>AWS Certified Cloud Practitioner</h3>
+              <p class="cert-meta">Amazon Web Services &middot; Credential ID: AWS-CP-94821</p>
+            </div>
+            <div class="cert-right">
+              <span class="cert-badge">Verified</span>
+            </div>
+          </article>
+
+          <article class="cert-item reveal" data-delay="120">
+            <div class="cert-left">
+              <span class="mono-label">NPTEL / IIT MADRAS &middot; 2025</span>
+              <h3>Design and Analysis of Algorithms (Elite + Gold)</h3>
+              <p class="cert-meta">SWAYAM NPTEL &middot; Top 2% National Score (92%)</p>
+            </div>
+            <div class="cert-right">
+              <span class="cert-badge">Elite Gold</span>
+            </div>
+          </article>
+
+          <article class="cert-item reveal" data-delay="180">
+            <div class="cert-left">
+              <span class="mono-label">ORACLE &middot; 2024</span>
+              <h3>Oracle Database SQL Certified Associate</h3>
+              <p class="cert-meta">Oracle University &middot; Relational Modeling &amp; Query Tuning</p>
+            </div>
+            <div class="cert-right">
+              <span class="cert-badge">Verified</span>
+            </div>
+          </article>
+
+          <article class="cert-item reveal" data-delay="240">
+            <div class="cert-left">
+              <span class="mono-label">META / COURSERA &middot; 2024</span>
+              <h3>Front-End Developer Professional Certificate</h3>
+              <p class="cert-meta">Meta &middot; Semantic HTML, Modern CSS, React &amp; UI Testing</p>
+            </div>
+            <div class="cert-right">
+              <span class="cert-badge">Verified</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CONTACT SECTION -->
+    <section id="contact" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index">06 / Contact</span>
+          <h2 class="section-title">Let's connect regarding opportunities or collaborations.</h2>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info reveal" data-delay="80">
+            <p class="lead-paragraph">
+              I am currently seeking software engineering internships and entry-level full-stack roles starting mid-2026. Feel free to reach out directly or send a message using the form.
+            </p>
+
+            <div class="contact-methods">
+              <div class="contact-method-card">
+                <span class="mono-label">DIRECT EMAIL</span>
+                <div class="email-copy-row">
+                  <a href="mailto:mohankumar.kr.mca@example.edu" class="contact-email" id="emailText">mohankumar.kr.mca@example.edu</a>
+                  <button type="button" class="btn-icon" id="copyEmailBtn" aria-label="Copy email address">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    <span>Copy</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="contact-method-card">
+                <span class="mono-label">SOCIAL PROFILES</span>
+                <div class="social-row">
+                  <a href="https://github.com/gowdamohan917-max" target="_blank" rel="noopener noreferrer" class="social-pill">GitHub &#8599;</a>
+                  <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-pill">LinkedIn &#8599;</a>
+                  <a href="https://leetcode.com" target="_blank" rel="noopener noreferrer" class="social-pill">LeetCode &#8599;</a>
+                </div>
+              </div>
+
+              <div class="contact-method-card">
+                <span class="mono-label">LOCATION</span>
+                <p class="location-text">Bengaluru, Karnataka, India (IST)</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-form-wrap reveal" data-delay="160">
+            <form class="contact-form" id="contactForm" novalidate>
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="contactName">Name</label>
+                  <input type="text" id="contactName" name="name" placeholder="Your full name" autocomplete="name" required />
+                  <span class="field-error" id="nameError" role="alert"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="contactEmail">Email</label>
+                  <input type="email" id="contactEmail" name="email" placeholder="you@example.com" autocomplete="email" required />
+                  <span class="field-error" id="emailError" role="alert"></span>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="contactSubject">Subject</label>
+                <input type="text" id="contactSubject" name="subject" placeholder="Internship / Project inquiry" required />
+                <span class="field-error" id="subjectError" role="alert"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="contactMessage">Message</label>
+                <textarea id="contactMessage" name="message" rows="5" placeholder="Write your message here..." required></textarea>
+                <span class="field-error" id="messageError" role="alert"></span>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="submitBtn">
+                  <span id="submitBtnText">Send Message</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                  </svg>
+                </button>
+                <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="brand-mark brand-mark-sm" aria-hidden="true">MK</span>
+        <p>&copy; <span id="currentYear">2026</span> Mohan Kumar KR. Crafted for MCA Academic Portfolio.</p>
+      </div>
+      <div class="footer-right">
+        <a href="#home" class="text-link">Back to top &#8593;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Details Modal -->
+  <div class="modal-backdrop" id="projectModalBackdrop" hidden>
+    <div
+      class="modal-dialog"
+      id="projectModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+    >
+      <div class="modal-header">
+        <div>
+          <span class="mono-label" id="modalCategory">CATEGORY</span>
+          <h3 id="modalTitle" class="modal-title">Project Title</h3>
+        </div>
+        <button type="button" class="drawer-close" id="modalCloseBtn" aria-label="Close project details">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <p id="modalSummary" class="modal-summary"></p>
+
+        <div class="modal-section">
+          <h4>Key Engineering Highlights</h4>
+          <ul id="modalHighlights" class="modal-highlights"></ul>
+        </div>
+
+        <div class="modal-section">
+          <h4>Architecture &amp; Stack</h4>
+          <div id="modalTags" class="tag-group"></div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <span class="mono-label" id="modalRole">ROLE // LEAD DEVELOPER</span>
+        <a id="modalRepoLink" href="https://github.com/gowdamohan917-max" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+          View Repository &#8599;
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
